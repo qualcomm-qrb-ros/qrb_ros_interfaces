@@ -5,12 +5,9 @@
   <p>ROS interfaces for Qualcomm robotics platforms</p>
 
   <a href="https://ubuntu.com/download/qualcomm-iot" target="_blank"><img src="https://img.shields.io/badge/Qualcomm%20Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Qualcomm Ubuntu"></a>
-  <a href="https://docs.ros.org/en/jazzy/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Jazzy-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Jazzy"></a>
+  <a href="https://docs.ros.org/en/lyrical/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Lyrical-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Lyrical"></a>
 
 </div>
-
-> [!NOTE]
-> This repository is currently migrating to ROS 2 Lyrical. Documentation may still reference Jazzy, and some features may not be fully supported yet.
 
 ---
 
@@ -72,7 +69,7 @@ The following table lists the interface packages currently included in this coll
 This section details how to install the `qrb_ros_interfaces` packages. Packages are available from the Qualcomm PPA repository where available. For the latest release, consider [building from source](#-build-from-source).
 
 ### <a name="prereq"></a>  Prerequisites
-- [Install ROS 2 Jazzy](https://docs.ros.org/en/jazzy/index.html)
+- [Install ROS 2 Lyrical](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html)
 - [Ubuntu image installation instructions for your target platform](https://ubuntu.com/download/qualcomm-iot)
 
 ### Add Qualcomm IOT PPA repository
@@ -83,21 +80,25 @@ sudo apt update
 ```
 
 ### Install qrb_ros_interfaces packages
+
+> [!NOTE]
+> ROS Lyrical packages have not yet been published to the Qualcomm PPA. The commands below are provided for reference and will be available once packages are released. In the meantime, please [build from source](#-build-from-source).
+
 Install the qrb_ros_interfaces packages using `sudo apt install <package name>`:
 
 ```shell
 # Example: Install qrb_ros_tensor_list_msgs package
-sudo apt install ros-jazzy-qrb-ros-tensor-list-msgs
+sudo apt install ros-lyrical-qrb-ros-tensor-list-msgs
 ```
 >**Note:**
 >- The exact package names (`ros-<distro>-<package-name>`) are determined during the release process.
->- If you encounter issues finding a package, it might not yet be released as a binary or the repository might not be correctly added. Use `apt search <part_of_package_name>` (e.g., `apt search ros-jazzy-qrb-ros-vision-msgs`) to discover available packages.
+>- If you encounter issues finding a package, it might not yet be released as a binary or the repository might not be correctly added. Use `apt search <part_of_package_name>` (e.g., `apt search ros-lyrical-qrb-ros-vision-msgs`) to discover available packages.
 >- PPA packages are periodically synced from GitHub releases and may not reflect the latest version. If you need the most recent interfaces, build from source instead.
 
 ## 🚀 Usage
 
 ```shell
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/lyrical/setup.sh
 ros2 interface package qrb_ros_tensor_list_msgs
 ```
 Output:
@@ -178,9 +179,9 @@ git clone https://github.com/qualcomm-qrb-ros/qrb_ros_interfaces.git
 
 2. Resolve dependencies
 ```shell
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/lyrical/setup.sh
 cd ~/ros2_ws
-rosdep install -i --from-path src --rosdistro jazzy -y
+rosdep install -i --from-path src --rosdistro lyrical -y
 ```
 
 3. Build and run
