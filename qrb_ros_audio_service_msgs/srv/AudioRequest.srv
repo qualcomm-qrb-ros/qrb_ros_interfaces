@@ -23,8 +23,35 @@ bool pub_pcm
 string topic_name
 # Need to specify it when requesting the "mute" command.
 bool mute
+
+# ---- Added in 3.0.0 (all fields below default to the pre-3.0.0 behavior) ----
+
+# Read on record "create": preserve capture timestamps in republished PCM.
+# false (default): the service relay clears AudioData.header.stamp.
+# This also applies when recording to a file and publishing PCM together.
+# The source lifecycle channel always publishes its available capture timestamps.
+bool need_timestamp
+
+# Lifecycle nodes own device/fragment configuration. Empty/0 uses that config.
+# Non-default overrides are rejected with invalid_config: configure the target
+# lifecycle node instead of changing a shared device through a service request.
+string device
+uint32 fragment_duration_ms
 ---
 bool success
 # The handle indicate the stream created by Audio Service when command is "create".
 uint32 stream_handle
 string[] buildin_sound_name
+
+# ---- Added in 3.0.0 ----
+
+# Machine-readable failure category, empty when success is true. One of:
+#  "invalid_config", "device_unavailable", "unsupported_format",
+#  "backend_init_failed", "stream_state_conflict", "processor_init_failed",
+#  "processor_process_failed", "resource_exhausted", "internal_error",
+#  "invalid_handle", "unknown_command".
+# Clients must treat unknown values as "internal_error" (the list may grow).
+string error_code
+# Human-readable detail for logs / UI, e.g. "capture device 'x' not found;
+# available: ...". Not stable across versions; do not parse.
+string error_message
