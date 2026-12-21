@@ -18,7 +18,7 @@ Fixes #
 ## Checklist
 <!-- Please check all that apply using "x" -->
 - [ ] I have read the [CONTRIBUTING](../CONTRIBUTING.md) document
-- [ ] My code follows the [code style guidelines](https://docs.ros.org/en/jazzy/The-ROS2-Project/Contributing/Code-Style-Language-Versions.html)
+- [ ] My code follows the [code style guidelines](https://docs.ros.org/en/lyrical/The-ROS2-Project/Contributing/Contributing-to-code/Code-Style-Language-Versions.html)
 - [ ] I have added necessary documentation (if appropriate)
 - [ ] I have added tests that prove my fix is effective or that my feature works (if applicable)
 - [ ] I have signed-off my commits with `git commit -s`
